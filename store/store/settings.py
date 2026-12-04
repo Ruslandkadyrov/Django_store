@@ -25,7 +25,15 @@ SECRET_KEY = 'django-insecure-he57&%%ig&mses2)9uakbwa!rq(px+9hl5ob0@ghjm+c3drqaf
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
+
+# Публичный доступ через Cloudflare Tunnel: TLS завершается на туннеле,
+# поэтому Django должен доверять X-Forwarded-Proto и origin туннеля.
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.trycloudflare.com',
+    'https://*.ngrok-free.app',
+]
 
 
 # Application definition
@@ -131,6 +139,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 MEDIA_ROOT = BASE_DIR / 'media'
 MEDIA_URL = '/media/'
 
+LOGIN_URL = 'users:login'
 LOGIN_REDIRECT_URL = 'myapp:index'
 LOGOUT_REDIRECT_URL = 'myapp:index'
 

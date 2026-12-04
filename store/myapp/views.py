@@ -70,26 +70,15 @@ def contact(request):
 
 
 def cart(request):
-    return render(request, "myapp/cart.html")
+    return redirect("users:users_cart")
 
 
 def product(request, id: int):
-    item = Product.objects.get(id=id)
+    item = get_object_or_404(Product, id=id)
     context = {
         'item': item
     }
     return render(request, "myapp/product.html", context)
-
-
-def add_product(request):
-    if request.method == "POST":
-        name = request.POST.get('name')
-        price = request.POST.get('price')
-        description = request.POST.get('description')
-        image = request.FILES['upload']
-        item = Product(name=name, price=price, description=description, image=image)
-        item.save()
-    return render(request, "myapp/add_product.html")
 
 
 def update_product(request, product_id: int):
