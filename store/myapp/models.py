@@ -7,7 +7,7 @@ from django.dispatch import receiver
 
 class Category(models.Model):
     name = models.CharField(max_length=100)
-    slug = models.SlugField(null=True, default=uuid.uuid4)
+    slug = models.SlugField(null=True, unique=True, default=uuid.uuid4)
 
     def __str__(self):
         return self.name
@@ -16,7 +16,7 @@ class Category(models.Model):
 class Subcategory(models.Model):
     name = models.CharField(max_length=100)
     category = models.ForeignKey(Category, on_delete=models.CASCADE, default=1)
-    slug = models.SlugField(null=True, default=uuid.uuid4)
+    slug = models.SlugField(null=True, unique=True, default=uuid.uuid4)
 
     def __str__(self):
         return self.name
@@ -24,7 +24,7 @@ class Subcategory(models.Model):
 
 class Size(models.Model):
     size = models.CharField(max_length=10)
-    slug = models.SlugField(null=True, default=uuid.uuid4)
+    slug = models.SlugField(null=True, unique=True, default=uuid.uuid4)
 
     def __str__(self):
         return self.size
@@ -51,6 +51,14 @@ class ProductSizeQty(models.Model):
     size = models.ForeignKey(Size, on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField(default=0)
     slug = models.SlugField(null=True, default=uuid.uuid4)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['product', 'size'],
+                name='unique_product_size_qty',
+            ),
+        ]
 
 
 @receiver(post_save, sender=ProductSizeQty)

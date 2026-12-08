@@ -30,7 +30,10 @@ class Order(models.Model):
         verbose_name_plural = "Заказы"
 
     def __str__(self):
-        return f"№ {self.pk} | {self.user.first_name} {self.user.last_name} ({self.user.contact_number})"
+        if self.user_id:
+            user = self.user
+            return f"№ {self.pk} | {user.first_name} {user.last_name} ({user.contact_number})"
+        return f"№ {self.pk} | Пользователь удалён"
 
 
 class OrderItem(models.Model):
@@ -50,7 +53,7 @@ class OrderItem(models.Model):
     objects = OrderitemQueryset.as_manager()
 
     def products_price(self):
-        return round(self.product.price * self.quantity, 2)
+        return round(self.price * self.quantity, 2)
 
     def __str__(self):
         return f"Товар {self.name} | Заказ № {self.order.pk}"

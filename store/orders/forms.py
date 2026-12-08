@@ -10,10 +10,10 @@ class CreateOrderForm(forms.Form):
     delivery_address = forms.CharField(required=False)
     payment_on_get = forms.ChoiceField(
         choices=[
-            ("0", 'False'),
-            ("1", 'True'),
-            ],
-        )
+            ("1", 'Оплата при получении'),
+            ("0", 'Онлайн оплата'),
+        ],
+    )
 
     def clean_phone_number(self):
         data = self.cleaned_data['phone_number']

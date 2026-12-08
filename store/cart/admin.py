@@ -1,14 +1,6 @@
 from django.contrib import admin
 
-from cart.models import Cart, CartItem
-
-
-class CartTabAdmin(admin.TabularInline):
-    model = Cart
-    fields = "product", "quantity", "created_timestamp"
-    search_fields = "product", "quantity", "created_timestamp"
-    readonly_fields = ("created_timestamp",)
-    extra = 1
+from cart.models import Cart
 
 
 @admin.register(Cart)

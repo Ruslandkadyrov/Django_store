@@ -27,6 +27,20 @@ class Cart(models.Model):
         db_table = 'cart'
         verbose_name = "Корзина"
         verbose_name_plural = "Корзина"
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'product', 'size'],
+                condition=models.Q(user__isnull=False),
+                name='unique_cart_user_product_size',
+            ),
+            models.UniqueConstraint(
+                fields=['session_key', 'product', 'size'],
+                condition=models.Q(
+                    user__isnull=True, session_key__isnull=False
+                ),
+                name='unique_cart_session_product_size',
+            ),
+        ]
 
     objects = CartQueryset().as_manager()
 
@@ -38,13 +52,3 @@ class Cart(models.Model):
             return f'Корзина {self.user.username} | Товар {self.product.name} | Количество {self.quantity}'
    
         return f'Анонимная корзина | Товар {self.product.name} | Количество {self.quantity}'
-
-
-class CartItem(models.Model):
-    cart = models.ForeignKey(Cart, on_delete=models.CASCADE)
-    product = models.ForeignKey(Product, on_delete=models.CASCADE)
-    size = models.ForeignKey(Size, on_delete=models.CASCADE)
-    quantity = models.IntegerField(default=1)
-
-    def __str__(self):
-        return f"{self.quantity} x {self.product.name} ({self.size.size})"

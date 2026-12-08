@@ -7,7 +7,7 @@ from .manager import UserManager
 class CustomUser(AbstractUser):
     contact_number = models.CharField(max_length=11, unique=True)
     email = None
-    username = models.CharField(max_length=10, null=True, blank=True, unique=False)
+    username = models.CharField(max_length=11, null=True, blank=True, unique=False)
 
     USERNAME_FIELD = 'contact_number'
     REQUIRED_FIELDS = []

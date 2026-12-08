@@ -1,6 +1,6 @@
 {% load static %}
 <div class="product_image">
-    <img src="{{item.image.url}}" alt="">
+    <img src="{% if item.image %}{{ item.image.url }}{% else %}{% static 'users/images/product_1.jpg' %}{% endif %}" alt="">
 </div>
 <div class="rating rating_4">
     <i class="fa fa-star"></i>
@@ -15,7 +15,7 @@
         <div class="product_price">{{item.price}} руб.</div>
     </div>
     <div class="product_options">
-        <div class="product_buy product_option"><img src="{% static 'myapp/images/shopping-bag-white.svg'%}" alt=""></div>
+        <div class="product_buy product_option"><img src="{% static 'users/images/shopping-bag-white.svg'%}" alt=""></div>
         <div class="product_fav product_option">+</div>
     </div>
 </div>

@@ -1,29 +1,28 @@
 from django.shortcuts import render, redirect
 from django.contrib import auth, messages
 from django.contrib.auth.decorators import login_required
-from django.http import HttpResponseRedirect
-from django.urls import reverse
 from django.db.models import Prefetch
-
-from cart.models import Cart
-from orders.models import Order, OrderItem
-from .forms import NewUserForm, UserLoginForm
+from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.contrib.auth.views import LogoutView
+
+from cart.utils import merge_session_carts
+from orders.models import Order, OrderItem
+from .forms import NewUserForm, ProfileForm, UserLoginForm
 
 
 def register(request):
     if request.method == 'POST':
         form = NewUserForm(request.POST)
         if form.is_valid():
-            form.save()
+            user = form.save()
             session_key = request.session.session_key
-            user = form.instance
             auth.login(request, user)
-            if session_key:
-                Cart.objects.filter(session_key=session_key).update(user=user)
-            messages.success(request, f"{user.first_name}, Вы зарегестрировались")
+            merge_session_carts(session_key, user)
+            messages.success(request, f"{user.first_name}, Вы зарегистрировались")
             return redirect("myapp:index")
-    form = NewUserForm()
+    else:
+        form = NewUserForm()
     context = {'form': form}
     return render(request, 'users/checkout.html', context)
 
@@ -32,12 +31,13 @@ def register(request):
 def profile(request):
     user = request.user
     if request.method == 'POST':
-        user.first_name = request.POST.get('first_name')
-        user.last_name = request.POST.get('last_name')
-        user.contact_number = request.POST.get('contact_number')
-        user.save()
-        messages.success(request, "Профиль успешно обнавлен")
-        return redirect('users:profile')
+        form = ProfileForm(request.POST, instance=user)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Профиль успешно обновлён")
+            return redirect('users:profile')
+    else:
+        form = ProfileForm(instance=user)
     orders = Order.objects.filter(user=request.user).prefetch_related(
                 Prefetch(
                     "orderitem_set",
@@ -47,6 +47,7 @@ def profile(request):
     context = {
         'user': user,
         'orders': orders,
+        'form': form,
     }
     return render(request, 'users/profile.html', context)
 
@@ -56,35 +57,42 @@ def users_cart(request):
 
 
 def login(request):
+    next_url = request.POST.get('next') or request.GET.get('next') or ''
     if request.method == 'POST':
         form_data = request.POST.copy()
-        form_data['username'] = form_data['contact_number']  # Копируем значение из contact_number в username
+        form_data['username'] = form_data.get('contact_number', '')  # Копируем значение из contact_number в username
         form = UserLoginForm(data=form_data)  # Передаем скорректированные данные в форму
         if form.is_valid():
-            contact_number = request.POST['contact_number']
-            password = request.POST['password']
+            contact_number = request.POST.get('contact_number', '')
+            password = request.POST.get('password', '')
             user = auth.authenticate(request=request, contact_number=contact_number, password=password)
 
             session_key = request.session.session_key
 
             if user:
                 auth.login(request, user)
+                merge_session_carts(session_key, user)
                 messages.success(request, f"{contact_number}, Вы вошли в аккаунт")
 
-                if session_key:
-                    Cart.objects.filter(session_key=session_key).update(user=user)
+                if (
+                    next_url
+                    and next_url != reverse('users:logout')
+                    and url_has_allowed_host_and_scheme(
+                        next_url,
+                        allowed_hosts={request.get_host()},
+                        require_https=request.is_secure(),
+                    )
+                ):
+                    return redirect(next_url)
 
-                redirect_page = request.POST.get('next', None)
-                if redirect_page and redirect_page != reverse('users:logout'):
-                    return HttpResponseRedirect(request.POST.get('next'))
-                    
-                return HttpResponseRedirect(reverse('myapp:index'))
+                return redirect('myapp:index')
     else:
         form = UserLoginForm()
 
     context = {
         'title': 'Home - Авторизация',
-        'form': form
+        'form': form,
+        'next': next_url,
     }
     return render(request, 'users/login.html', context)
 

@@ -11,7 +11,7 @@
 <link rel="stylesheet" type="text/css" href="{% static 'users/styles/bootstrap4/bootstrap.min.css'%}">
 <link href="{% static 'users/plugins/font-awesome-4.7.0/css/font-awesome.min.css'%}" rel="stylesheet" type="text/css">
 <link rel="stylesheet" type="text/css" href="{% static 'users/styles/checkout.css'%}">
-<link rel="stylesheet" type="text/css" href="{% static 'myapp/styles/responsive.css'%}">
+<link rel="stylesheet" type="text/css" href="{% static 'users/styles/responsive.css'%}">
 {% endblock %}
 
 
@@ -75,12 +75,12 @@
                             </div>
                             <div class="payment_options">
                                 <div>
-                                    <input type="radio" name="payment_on_get" class="regular_radio" id="id_payment_on_get" value="0" checked>
-                                    <label for="radio_payment_1">Оплата при получении</label>
+                                    <input type="radio" name="payment_on_get" class="regular_radio" id="payment_on_get_1" value="1" checked>
+                                    <label for="payment_on_get_1">Оплата при получении</label>
                                 </div>
                                 <div>
-                                    <input type="radio" name="payment_on_get" class="regular_radio" id="id_payment_on_get" value="1">
-                                    <label for="radio_payment_2">Онлайн оплата</label>
+                                    <input type="radio" name="payment_on_get" class="regular_radio" id="payment_on_get_0" value="0">
+                                    <label for="payment_on_get_0">Онлайн оплата</label>
                                     <div class="visa payment_option"><a href="#"><img src="{% static 'users/images/visa.jpg' %}" alt=""></a></div>
                                     <div class="master payment_option"><a href="#"><img src="{% static 'users/images/master.jpg' %}"alt=""></a></div>
                                 </div>

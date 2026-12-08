@@ -1,0 +1,196 @@
+[
+{
+  "model": "myapp.category",
+  "pk": 2,
+  "fields": {
+    "name": "штаны",
+    "slug": "7a20199e-f8f4-4a77-b070-23bb35ac75b5"
+  }
+},
+{
+  "model": "myapp.category",
+  "pk": 3,
+  "fields": {
+    "name": "Нижнее белье",
+    "slug": "326667f4-c8fa-4a8a-b3da-9a07908f548d"
+  }
+},
+{
+  "model": "myapp.subcategory",
+  "pk": 1,
+  "fields": {
+    "name": "под штаны",
+    "category": 2,
+    "slug": "782dfdc7-64fa-4d00-a614-bd3ae57ddf87"
+  }
+},
+{
+  "model": "myapp.subcategory",
+  "pk": 2,
+  "fields": {
+    "name": "Трусы женские",
+    "category": 3,
+    "slug": "e5372b56-fb19-409e-b78a-2f20dd7d95e3"
+  }
+},
+{
+  "model": "myapp.size",
+  "pk": 1,
+  "fields": {
+    "size": "45",
+    "slug": "6a7323f6-1b1b-4926-bccd-500690e98427"
+  }
+},
+{
+  "model": "myapp.size",
+  "pk": 2,
+  "fields": {
+    "size": "50",
+    "slug": "c31081c9-a889-405c-aabe-16cf588edf70"
+  }
+},
+{
+  "model": "myapp.size",
+  "pk": 3,
+  "fields": {
+    "size": "60",
+    "slug": "63a67bd3-9576-4a54-b748-eeda1e1ca3eb"
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 1,
+  "fields": {
+    "name": "подштаны 1",
+    "price": 1500,
+    "description": "Описнаие подштаны",
+    "image": "images/product_8.jpg",
+    "subcategory": 1,
+    "add_date": "2026-12-08T14:10:20.625Z",
+    "sizes": [
+      1,
+      3
+    ]
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 2,
+  "fields": {
+    "name": "Трусы летнее настроение",
+    "price": 3000,
+    "description": "описнаие трусы лентее натсроение",
+    "image": "images/product_12.jpg",
+    "subcategory": 2,
+    "add_date": "2026-12-08T14:18:19.943Z",
+    "sizes": [
+      1
+    ]
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 3,
+  "fields": {
+    "name": "трусы зима",
+    "price": 5000,
+    "description": "описание трусы зима",
+    "image": "images/product_11.jpg",
+    "subcategory": 1,
+    "add_date": "2026-12-08T14:25:36.909Z",
+    "sizes": [
+      2
+    ]
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 4,
+  "fields": {
+    "name": "Джинсы",
+    "price": 3000,
+    "description": "Описание джинсы",
+    "image": "images/IMG_4685.jpeg",
+    "subcategory": 1,
+    "add_date": "2026-12-08T16:27:56.821Z",
+    "sizes": [
+      1
+    ]
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 5,
+  "fields": {
+    "name": "Хурма",
+    "price": 159,
+    "description": "Хурма которая нравится Альбине",
+    "image": "images/BCE4A392-20B9-4797-85DF-384CCA289FAA-original.jpeg",
+    "subcategory": 2,
+    "add_date": "2026-12-08T17:05:21.012Z",
+    "sizes": [
+      2
+    ]
+  }
+},
+{
+  "model": "myapp.productsizeqty",
+  "pk": 1,
+  "fields": {
+    "product": 1,
+    "size": 1,
+    "quantity": 3,
+    "slug": "df0d78a9-859c-4fd8-8917-6752f0ffead5"
+  }
+},
+{
+  "model": "myapp.productsizeqty",
+  "pk": 2,
+  "fields": {
+    "product": 1,
+    "size": 3,
+    "quantity": 4,
+    "slug": "3fe1d78f-d174-42a2-b312-ab86d15b3a1f"
+  }
+},
+{
+  "model": "myapp.productsizeqty",
+  "pk": 3,
+  "fields": {
+    "product": 2,
+    "size": 1,
+    "quantity": 5,
+    "slug": "1e8e9027-61bd-4134-a346-f4e03ef4919d"
+  }
+},
+{
+  "model": "myapp.productsizeqty",
+  "pk": 4,
+  "fields": {
+    "product": 3,
+    "size": 2,
+    "quantity": 4,
+    "slug": "e3716c25-e3bc-49f5-87c7-a7ef7ed9690f"
+  }
+},
+{
+  "model": "myapp.productsizeqty",
+  "pk": 5,
+  "fields": {
+    "product": 4,
+    "size": 1,
+    "quantity": 1,
+    "slug": "29f39528-f309-4aee-8ad9-3f35509476af"
+  }
+},
+{
+  "model": "myapp.productsizeqty",
+  "pk": 6,
+  "fields": {
+    "product": 5,
+    "size": 2,
+    "quantity": 23,
+    "slug": "6feab375-07d7-4840-9541-5263cbbeabd5"
+  }
+}
+]

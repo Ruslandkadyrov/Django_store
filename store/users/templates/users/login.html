@@ -10,7 +10,7 @@
 <link rel="stylesheet" type="text/css" href="{% static 'users/styles/bootstrap4/bootstrap.min.css'%}">
 <link href="{% static 'users/plugins/font-awesome-4.7.0/css/font-awesome.min.css'%}" rel="stylesheet" type="text/css">
 <link rel="stylesheet" type="text/css" href="{% static 'users/styles/checkout.css'%}">
-<link rel="stylesheet" type="text/css" href="{% static 'myapp/styles/responsive.css'%}">
+<link rel="stylesheet" type="text/css" href="{% static 'users/styles/responsive.css'%}">
 </head>
 {% endblock %}
 
@@ -48,10 +48,18 @@
 					<div class="checkout_form_container">
 						<form action="#" id="checkout_form" method="post">
 							{% csrf_token %}
-							<input type="text" class="checkout_input" name="contact_number" placeholder="Номер телефона (8ХХХХХХХХХХ)">
-							<input type="text" class="checkout_input" name="password" placeholder="Пароль" required="required">
+							<input type="hidden" name="next" value="{{ next }}">
+							<input type="text" class="checkout_input" name="contact_number" placeholder="Номер телефона (8ХХХХХХХХХХ)" value="{{ form.contact_number.value|default_if_none:'' }}" maxlength="11">
+							{% if form.contact_number.errors %}
+								<div class="alert alert-danger">{{ form.contact_number.errors }}</div>
+							{% endif %}
+							<input type="password" class="checkout_input" name="password" placeholder="Пароль" autocomplete="current-password" required="required">
+							{% if form.password.errors %}
+								<div class="alert alert-danger">{{ form.password.errors }}</div>
+							{% endif %}
 							<button type="submit" class="cart_total_button">Авторизоваться</button>
-							<button class="cart_total_button"><a href="{% url 'users:register' %}" style="color: white;" onmouseover="this.style.color='black'" onmouseout="this.style.color='white'">Зарегистрироваться</a></button>
+							<a href="{% url 'users:register' %}" class="cart_total_button"
+							   style="display:block; line-height:45px; text-decoration:none;">Зарегистрироваться</a>
 						</form>
 					</div>
 				</div>

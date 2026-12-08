@@ -1,6 +1,11 @@
-from django.shortcuts import get_object_or_404, redirect, render
-from .models import Category, Product, Subcategory, Size, ProductSizeQty
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
+from django.shortcuts import get_object_or_404, redirect, render
+
+from .forms import ProductUpdateForm
+from .models import Category, Product, Size, Subcategory
 
 NUMBER_OF_POSTS_PER_PAGE = 10
 
@@ -81,14 +86,23 @@ def product(request, id: int):
     return render(request, "myapp/product.html", context)
 
 
+@login_required
 def update_product(request, product_id: int):
-    product = Product.objects.get(id=product_id)
+    if not request.user.is_staff:
+        raise PermissionDenied
+
+    product = get_object_or_404(Product, id=product_id)
     if request.method == "POST":
-        product.name = request.POST.get('name')
-        product.price = request.POST.get('price')
-        product.description = request.POST.get('description')
-        product.image = request.FILES.get('upload', product.image)
-        product.save()
-        return redirect('/myapp/')
-    context = {'product': product}
-    return render(request, 'myapp/update_product.html', context)
+        form = ProductUpdateForm(request.POST, request.FILES, instance=product)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Товар успешно обновлён")
+            return redirect("myapp:index")
+    else:
+        form = ProductUpdateForm(instance=product)
+
+    context = {
+        "product": product,
+        "form": form,
+    }
+    return render(request, "myapp/update_product.html", context)

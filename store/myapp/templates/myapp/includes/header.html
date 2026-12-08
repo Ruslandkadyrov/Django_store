@@ -12,7 +12,12 @@
             {% endfor %}
             <li><a href="{% url 'myapp:contact' %}">contact</a></li>
             {% if user.is_authenticated %}
-                <li><a href="{% url 'users:logout' %}">logout</a></li>
+                <li>
+                    <form method="post" action="{% url 'users:logout' %}" style="display:inline;margin:0;">
+                        {% csrf_token %}
+                        <button type="submit" style="background:none;border:0;padding:0;font-size:12px;text-transform:uppercase;color:#2f2f2f;font-weight:600;letter-spacing:0.2em;cursor:pointer;font-family:inherit;" onmouseover="this.style.color='#937c6f'" onmouseout="this.style.color='#2f2f2f'">logout</button>
+                    </form>
+                </li>
                 <li><a href="{% url 'users:profile' %}">profile</a></li>
                 {% else %}
                     <li><a href="{% url 'users:login' %}">login</a></li>
@@ -23,14 +28,14 @@
         <div class="search header_search">
             <form action="#">
                 <input type="search" class="search_input" required="required">
-                <button type="submit" id="search_button" class="search_button"><img src="{% static 'myapp/images/magnifying-glass.svg'%}" alt=""></button>
+                <button type="submit" id="search_button" class="search_button"><img src="{% static 'users/images/magnifying-glass.svg'%}" alt=""></button>
             </form>
         </div>
         <div class="shopping">
             <!-- Cart -->
             <a href="{% url 'users:users_cart' %}">
                 <div class="cart">
-                    <img src="{% static 'myapp/images/shopping-bag.svg'%}" alt="">
+                    <img src="{% static 'users/images/shopping-bag.svg'%}" alt="">
                     <div class="cart_num_container">
                         <div class="cart_num_inner">
                             <div class="cart_num" id="goods-in-cart-count">{{carts.total_quantity}}</div>
@@ -41,7 +46,7 @@
             <!-- Star -->
             <a href="#">
                 <div class="star">
-                    <img src="{% static 'myapp/images/star.svg'%}" alt="">
+                    <img src="{% static 'users/images/star.svg'%}" alt="">
                     <div class="star_num_container">
                         <div class="star_num_inner">
                             <div class="star_num">0</div>
@@ -52,7 +57,7 @@
             <!-- Avatar -->
             <a href="#">
                 <div class="avatar">
-                    <img src="{% static 'myapp/images/avatar.svg'%}" alt="">
+                    <img src="{% static 'users/images/avatar.svg'%}" alt="">
                 </div>
             </a>
         </div>

@@ -8,15 +8,15 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="description" content="Wish shop project">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" type="text/css" href="{% static 'myapp/styles/bootstrap4/bootstrap.min.css'%}">
-<link href="{% static 'myapp/plugins/font-awesome-4.7.0/css/font-awesome.min.css'%}" rel="stylesheet" type="text/css">
-<link rel="stylesheet" type="text/css" href="{% static 'myapp/styles/product.css'%}">
-<link rel="stylesheet" type="text/css" href="{% static 'myapp/styles/product_responsive.css'%}">
+<link rel="stylesheet" type="text/css" href="{% static 'users/styles/bootstrap4/bootstrap.min.css'%}">
+<link href="{% static 'users/plugins/font-awesome-4.7.0/css/font-awesome.min.css'%}" rel="stylesheet" type="text/css">
+<link rel="stylesheet" type="text/css" href="{% static 'users/styles/product.css'%}">
+<link rel="stylesheet" type="text/css" href="{% static 'users/styles/product_responsive.css'%}">
 {% endblock %}
 
 
 {% block home %}
-<div class="home_background parallax-window" data-parallax="scroll" data-image-src="{% static 'myapp/images/product.jpg'%}" data-speed="0.8"></div>
+<div class="home_background parallax-window" data-parallax="scroll" data-image-src="{% static 'users/images/product.jpg'%}" data-speed="0.8"></div>
 	<div class="container">
 		<div class="row">
 			<div class="col">
@@ -48,7 +48,7 @@
 			<!-- Product Image -->
 			<div class="col-lg-7">
 				<div class="product_image">
-					<div class="product_image_large"><img src="{{item.image.url}}" alt=""></div>
+					<div class="product_image_large"><img src="{% if item.image %}{{ item.image.url }}{% else %}{% static 'users/images/product_1.jpg' %}{% endif %}" alt=""></div>
 				</div>
 			</div>
 

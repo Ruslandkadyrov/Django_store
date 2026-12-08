@@ -25,7 +25,7 @@
         <div class="cart_products">
             <div class=" cart_product d-flex flex-md-row flex-column align-items-md-center align-items-start justify-content-start">
                 <!-- Product Image -->
-                <div class="cart_product_image"><img src="{{cart.product.image.url}}" alt="" width="54" height="74"></div>
+                <div class="cart_product_image"><img src="{% if cart.product.image %}{{ cart.product.image.url }}{% else %}{% static 'users/images/product_1.jpg' %}{% endif %}" alt="" width="54" height="74"></div>
                 <!-- Product Name -->
                 <div class="cart_product_name"><a href="{% url 'myapp:product' cart.product.id %}">{{cart.product.name}}</a><br>
                     <span style="font-size: 1.0em; color: #999;">Размер: {{cart.size}}</span>
@@ -56,12 +56,16 @@
                         <div class="cart_product_total">{{cart.products_price}} руб.</div>
                         <!-- Product Cart Trash Button -->
                         <div class="cart_product_button">
-                            <a href="{% url "cart:cart_remove"%}"  
-                                class="cart_product_remove" 
-                                data-cart-id="{{cart.id}}">
+                            <form method="post" action="{% url 'cart:cart_remove' %}" style="margin:0;">
                                 {% csrf_token %}
-                                <img src="{% static 'myapp/images/trash.png'%}" alt="">
-                            </a>
+                                <input type="hidden" name="cart_id" value="{{ cart.id }}">
+                                <button type="submit" class="cart_product_remove"
+                                    data-cart-id="{{ cart.id }}"
+                                    data-cart-remove-url="{% url 'cart:cart_remove' %}"
+                                    style="background:none;border:0;padding:0;cursor:pointer;">
+                                    <img src="{% static 'users/images/trash.png'%}" alt="">
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -90,7 +94,8 @@
                 </li>
             </ul>
             {% if carts %}
-                <button class="cart_total_button">Оформить заказ</button>
+                <a href="{% url 'orders:create_order' %}" class="cart_total_button"
+                   style="display:block; line-height:45px; text-decoration:none;">Оформить заказ</a>
             {% endif %}
         </div>
     </div>

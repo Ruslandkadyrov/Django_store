@@ -9,7 +9,6 @@ from cart.models import Cart
 from orders.forms import CreateOrderForm
 from orders.models import Order, OrderItem
 from cart.utils import get_user_carts
-from myapp.models import ProductSizeQty
 
 
 @login_required
@@ -21,7 +20,13 @@ def create_order(request):
             try:
                 with transaction.atomic():
                     user = request.user
-                    cart_items = Cart.objects.filter(user=user)
+                    # Блокируем корзину, чтобы двойная отправка формы
+                    # не создала два одинаковых заказа.
+                    cart_items = (
+                        Cart.objects.filter(user=user)
+                        .select_for_update()
+                        .order_by('product_id', 'size_id')
+                    )
                     if cart_items.exists():
                         # Создать заказ
                         order = Order.objects.create(
@@ -37,15 +42,22 @@ def create_order(request):
                             price = cart_item.product.price
                             quantity = cart_item.quantity
                             size = cart_item.size
-                            try:
-                                product_size_qty = product.product_size_qty.get(size=size)
-                            except ProductSizeQty.DoesNotExist:
-                                raise ValidationError(f'Невозможно найти товар с размером {size}')
+                            product_size_qty = (
+                                product.product_size_qty.select_for_update()
+                                .filter(size=size)
+                                .first()
+                            )
+                            if product_size_qty is None:
+                                raise ValidationError(
+                                    f'Невозможно найти товар с размером {size}'
+                                )
 
                             size_qty = product_size_qty.quantity
                             if size_qty < quantity:
-                                raise ValidationError(f'Недостаточное количество товара {name} на складе\
-                                                       В наличии - {size_qty}')
+                                raise ValidationError(
+                                    f'Недостаточное количество товара {name} '
+                                    f'на складе. В наличии - {size_qty}'
+                                )
 
                             OrderItem.objects.create(
                                 order=order,
@@ -57,7 +69,7 @@ def create_order(request):
                             )
                             size_qty -= quantity
                             product_size_qty.quantity = size_qty
-                            product_size_qty.save()
+                            product_size_qty.save(update_fields=['quantity'])
                             if size_qty == 0:
                                 product_size_qty.delete()
 
@@ -67,8 +79,11 @@ def create_order(request):
 
                         messages.success(request, 'Заказ оформлен!')
                         return redirect('users:users_cart')
+
+                    messages.warning(request, 'Ваша корзина пуста')
+                    return redirect('users:users_cart')
             except ValidationError as e:
-                messages.success(request, str(e))
+                messages.error(request, '; '.join(e.messages))
                 return redirect('orders:create_order')
     else:
         initial = {

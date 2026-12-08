@@ -9,7 +9,7 @@
 <link rel="stylesheet" type="text/css" href="{% static 'users/styles/bootstrap4/bootstrap.min.css'%}">
 <link href="{% static 'users/plugins/font-awesome-4.7.0/css/font-awesome.min.css'%}" rel="stylesheet" type="text/css">
 <link rel="stylesheet" type="text/css" href="{% static 'users/styles/checkout.css'%}">
-<link rel="stylesheet" type="text/css" href="{% static 'myapp/styles/responsive.css'%}">
+<link rel="stylesheet" type="text/css" href="{% static 'users/styles/responsive.css'%}">
 </head>
 {% endblock %}
 
@@ -50,11 +50,23 @@
 					<div class="checkout_form_container">
 						<form action="#" id="profile_form" method="post">
 							{% csrf_token %}
+							{% if form.non_field_errors %}
+								<div class="alert alert-danger">{{ form.non_field_errors }}</div>
+							{% endif %}
 							<div class="d-flex flex-lg-row flex-column align-items-start justify-content-between">
-								<input type="text" class="checkout_input checkout_input_50" name="first_name" placeholder="Имя" value="{{ user.first_name }}" required="required">
-								<input type="text" class="checkout_input checkout_input_50" name="last_name" placeholder="Фамилия" value="{{ user.last_name }}" required="required">
+								{{ form.first_name }}
+								{{ form.last_name }}
 							</div>
-							<input type="text" class="checkout_input" name="contact_number" placeholder="Номер телефона (8ХХХХХХХХХХ)" value="{{ user.contact_number }}" required="required">
+							{% if form.first_name.errors %}
+								<div class="alert alert-danger">{{ form.first_name.errors }}</div>
+							{% endif %}
+							{% if form.last_name.errors %}
+								<div class="alert alert-danger">{{ form.last_name.errors }}</div>
+							{% endif %}
+							{{ form.contact_number }}
+							{% if form.contact_number.errors %}
+								<div class="alert alert-danger">{{ form.contact_number.errors }}</div>
+							{% endif %}
 							<button type="submit" class="cart_total_button">Сохранить изменения</button>
 						</form>
 					</div>

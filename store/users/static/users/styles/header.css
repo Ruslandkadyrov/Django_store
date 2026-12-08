@@ -1,0 +1,65 @@
+/*
+ * Shared header layout fixes.
+ * Keeps the top navigation on a single line and prevents it from
+ * overlapping the search box / cart icons on medium-width screens.
+ */
+
+.main_nav ul {
+    white-space: nowrap;
+}
+
+.main_nav ul li button {
+    line-height: inherit;
+    vertical-align: baseline;
+}
+
+/* Desktop navigation */
+@media only screen and (min-width: 1200px)
+{
+    .main_nav
+    {
+        flex: 0 0 auto;
+        padding-left: 60px;
+    }
+    .main_nav ul li
+    {
+        margin-right: 34px;
+    }
+    .header_content
+    {
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+    }
+    .shopping
+    {
+        margin-left: 60px;
+        padding-right: 60px;
+    }
+    /* Hidden by default, shown only when there is enough room */
+    .header_search
+    {
+        display: none;
+        width: 300px;
+    }
+}
+
+@media only screen and (min-width: 1430px)
+{
+    .header_search
+    {
+        display: inline-block;
+    }
+}
+
+/* Not enough room for the full menu: use the burger menu instead */
+@media only screen and (max-width: 1199px)
+{
+    .main_nav
+    {
+        display: none;
+    }
+}

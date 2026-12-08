@@ -6,10 +6,10 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="description" content="Wish shop project">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" type="text/css" href="{% static 'myapp/styles/bootstrap4/bootstrap.min.css'%}">
-<link href="{% static 'myapp/plugins/font-awesome-4.7.0/css/font-awesome.min.css'%}" rel="stylesheet" type="text/css">
-<link rel="stylesheet" type="text/css" href="{% static 'myapp/styles/product.css'%}">
-<link rel="stylesheet" type="text/css" href="{% static 'myapp/styles/product_responsive.css'%}">
+<link rel="stylesheet" type="text/css" href="{% static 'users/styles/bootstrap4/bootstrap.min.css'%}">
+<link href="{% static 'users/plugins/font-awesome-4.7.0/css/font-awesome.min.css'%}" rel="stylesheet" type="text/css">
+<link rel="stylesheet" type="text/css" href="{% static 'users/styles/product.css'%}">
+<link rel="stylesheet" type="text/css" href="{% static 'users/styles/product_responsive.css'%}">
 </head>
 <body>
 <div class="super_container">
@@ -21,13 +21,32 @@
                 <div class="review_form_content">
                     <form method="post" enctype="multipart/form-data" id="review_form" class="review_form">
                     {% csrf_token %}
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                        {% endif %}
                         <div class="d-flex flex-md-row flex-column align-items-start justify-content-between">
-                            <img class="w-20 h-20" src="{{product.image.url}}" alt="">
-                            <input type="text" class="review_form_input" placeholder="Название" name="name" value="{{product.name}}" required="required">
-                            <input type="text" class="review_form_input" placeholder="Цена" name="price" value="{{product.price}}" required="required">
-                            <input type="file" class="review_form_input" accept="image/*" name="upload" value="{{product.image}}" id="upload" required="required">
+                            {% if product.image %}
+                                <img class="w-20 h-20" src="{{ product.image.url }}" alt="">
+                            {% else %}
+                                <img class="w-20 h-20" src="{% static 'users/images/product_1.jpg' %}" alt="">
+                            {% endif %}
+                            {{ form.name }}
+                            {{ form.price }}
+                            {{ form.image }}
                         </div>
-                        <textarea class="review_form_text" name="description" placeholder="Описание продукта">{{product.description}}</textarea>
+                        {% if form.name.errors %}
+                            <div class="alert alert-danger">{{ form.name.errors }}</div>
+                        {% endif %}
+                        {% if form.price.errors %}
+                            <div class="alert alert-danger">{{ form.price.errors }}</div>
+                        {% endif %}
+                        {% if form.image.errors %}
+                            <div class="alert alert-danger">{{ form.image.errors }}</div>
+                        {% endif %}
+                        {{ form.description }}
+                        {% if form.description.errors %}
+                            <div class="alert alert-danger">{{ form.description.errors }}</div>
+                        {% endif %}
                         <button type="submit" class="review_form_button">Обновить</button>
                     </form>
                 </div>
