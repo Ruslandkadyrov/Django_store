@@ -1,6 +1,8 @@
 {% load static %}
 <div class="product_image">
-    <img src="{% if item.image %}{{ item.image.url }}{% else %}{% static 'users/images/product_1.jpg' %}{% endif %}" alt="">
+    <a href="{% url 'myapp:product' item.id %}" style="display:block;">
+        <img src="{% if item.image %}{{ item.image.url }}{% else %}{% static 'users/images/product_1.jpg' %}{% endif %}" alt="{{ item.name }}">
+    </a>
 </div>
 <div class="rating rating_4">
     <i class="fa fa-star"></i>
