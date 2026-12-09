@@ -1,7 +1,7 @@
 # Деплой на PythonAnywhere (бесплатный план)
 
 Проект: `Django_store`, аккаунт PythonAnywhere: **RuslanKadyrov**.
-Сайт будет доступен по адресу **https://RuslanKadyrov.pythonanywhere.com/**.
+Сайт будет доступен по адресу **https://ruslankadyrov.pythonanywhere.com/**.
 
 ## 0. Что должно быть сделано заранее
 
@@ -75,8 +75,8 @@ python manage.py createsuperuser
 cd ~/Django_store/store
 DJANGO_DEBUG=0 \
 DJANGO_SECRET_KEY="$(cat ~/.django_secret_key)" \
-DJANGO_ALLOWED_HOSTS='RuslanKadyrov.pythonanywhere.com' \
-DJANGO_CSRF_TRUSTED_ORIGINS='https://RuslanKadyrov.pythonanywhere.com' \
+DJANGO_ALLOWED_HOSTS='ruslankadyrov.pythonanywhere.com' \
+DJANGO_CSRF_TRUSTED_ORIGINS='https://ruslankadyrov.pythonanywhere.com' \
 DJANGO_SECURE_SSL_REDIRECT=0 \
 python manage.py check --deploy
 ```
@@ -107,8 +107,8 @@ PythonAnywhere, а не Django.
 
 Проверьте:
 
-- https://RuslanKadyrov.pythonanywhere.com/ → редирект на `/myapp/`;
-- https://RuslanKadyrov.pythonanywhere.com/admin/ → админка;
+- https://ruslankadyrov.pythonanywhere.com/ → редирект на `/myapp/`;
+- https://ruslankadyrov.pythonanywhere.com/admin/ → админка;
 - CSS и картинки загружаются (не 404).
 
 Если после включения Force HTTPS сайт уходит в бесконечный редирект —
