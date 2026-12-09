@@ -28,6 +28,7 @@ class Order(models.Model):
         db_table = "order"
         verbose_name = "Заказ"
         verbose_name_plural = "Заказы"
+        ordering = ("-created_timestamp",)
 
     def __str__(self):
         if self.user_id:
@@ -49,6 +50,7 @@ class OrderItem(models.Model):
         db_table = "order_item"
         verbose_name = "Проданный товар"
         verbose_name_plural = "Проданные товары"
+        ordering = ("-created_timestamp",)
 
     objects = OrderitemQueryset.as_manager()
 
