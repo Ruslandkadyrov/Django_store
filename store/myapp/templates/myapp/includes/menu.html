@@ -14,17 +14,17 @@
             {% for category in categories %}
             <li><a href="{% url 'myapp:category_list' category.slug %}">{{ category.name }}</a></li>
             {% endfor %}
-            <li><a href="{% url 'myapp:contact' %}">contact</a></li>
+            <li><a href="{% url 'myapp:contact' %}">Контакты</a></li>
             {% if user.is_authenticated %}
                 <li>
                     <form method="post" action="{% url 'users:logout' %}" style="display:inline;margin:0;">
                         {% csrf_token %}
-                        <button type="submit" style="background:none;border:0;padding:0;font-size:12px;text-transform:uppercase;color:#2f2f2f;font-weight:600;letter-spacing:0.2em;cursor:pointer;font-family:inherit;" onmouseover="this.style.color='#937c6f'" onmouseout="this.style.color='#2f2f2f'">logout</button>
+                        <button type="submit" style="background:none;border:0;padding:0;font-size:12px;text-transform:uppercase;color:#2f2f2f;font-weight:600;letter-spacing:0.2em;cursor:pointer;font-family:inherit;" onmouseover="this.style.color='#937c6f'" onmouseout="this.style.color='#2f2f2f'">Выйти</button>
                     </form>
                 </li>
-                <li><a href="{% url 'users:profile' %}">profile</a></li>
+                <li><a href="{% url 'users:profile' %}">Профиль</a></li>
                 {% else %}
-                <li><a href="{% url 'users:login' %}">login</a></li>
+                <li><a href="{% url 'users:login' %}">Войти</a></li>
             {% endif %}
         </ul>
     </nav>

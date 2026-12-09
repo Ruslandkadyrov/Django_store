@@ -3,10 +3,10 @@
 
 
 {% block head %}
-<title>Product</title>
+<title>{{ item.name }} — Wish</title>
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="description" content="Wish shop project">
+<meta name="description" content="Интернет-магазин Wish">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="{% static 'users/styles/bootstrap4/bootstrap.min.css'%}">
 <link href="{% static 'users/plugins/font-awesome-4.7.0/css/font-awesome.min.css'%}" rel="stylesheet" type="text/css">
@@ -22,7 +22,7 @@
 			<div class="col">
 				<div class="home_container">
 					<div class="home_content">
-						<div class="home_title">Woman</div>
+						<div class="home_title">{{ item.subcategory.category }}</div>
 						<div class="breadcrumbs">
 							<ul>
 								<li><a href="{% url 'myapp:index' %}">Главная</a></li>
@@ -85,7 +85,7 @@
 							<a href="{% url "cart:cart_add" %}" 
 								class="btn add-to-cart" data-product-id="{{item.id}}">
 								{% csrf_token %}
-								add to cart
+								В корзину
 							</a>
 						</div>
 					</div>

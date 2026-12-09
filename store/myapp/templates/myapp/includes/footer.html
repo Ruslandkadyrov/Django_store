@@ -9,7 +9,7 @@
                     {% for category in categories %}
                     <li><a href="{% url 'myapp:category_list' category.slug %}">{{ category.name }}</a></li>
                     {% endfor %}
-                    <li><a href="{% url 'myapp:contact' %}">contact</a></li>
+                    <li><a href="{% url 'myapp:contact' %}">Контакты</a></li>
                 </ul>
             </nav>
             <div class="footer_social">

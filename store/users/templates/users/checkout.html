@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 {%load static%} 
-<html lang="en">
+<html lang="ru">
 <head>
-<title>Checkout</title>
+<title>Регистрация</title>
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="description" content="Wish shop project">
+<meta name="description" content="Интернет-магазин Wish">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="{% static 'users/styles/bootstrap4/bootstrap.min.css'%}">
 <link href="{% static 'users/plugins/font-awesome-4.7.0/css/font-awesome.min.css'%}" rel="stylesheet" type="text/css">
@@ -31,9 +31,9 @@
 							<div class="home_title">Регистрация</div>
 							<div class="breadcrumbs">
 								<ul>
-									<li><a href="index.html">Home</a></li>
-									<li><a href="index.html">Shopping Cart</a></li>
-									<li>Shopping Cart</li>
+									<li><a href="{% url 'myapp:index' %}">Главная</a></li>
+									<li><a href="{% url 'users:users_cart' %}">Корзина</a></li>
+									<li>Регистрация</li>
 								</ul>
 							</div>
 						</div>
