@@ -289,6 +289,8 @@ section
 	color: #FFFFFF;
 	letter-spacing: 0.2em;
 	line-height: 46px;
+	padding: 0 10px;
+	text-indent: 0.2em;
 	-webkit-transition: all 200ms ease;
 	-moz-transition: all 200ms ease;
 	-ms-transition: all 200ms ease;
@@ -1033,6 +1035,8 @@ section
 .cart_button
 {
 	margin-top: 55px;
+	width: fit-content;
+	min-width: 142px;
 }
 
 /*********************************

@@ -82,8 +82,7 @@
 							</ul>
 						</div>
 						<div class="button cart_button">
-							<a href="{% url "cart:cart_add" %}" 
-								class="btn add-to-cart" data-product-id="{{item.id}}">
+							<a href="{% url "cart:cart_add" %}" class="add-to-cart" data-product-id="{{item.id}}">
 								{% csrf_token %}
 								В корзину
 							</a>
