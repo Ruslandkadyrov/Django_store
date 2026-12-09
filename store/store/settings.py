@@ -48,7 +48,13 @@ CSRF_TRUSTED_ORIGINS = [
 ]
 
 if not DEBUG:
-    SECURE_SSL_REDIRECT = True
+    # На PythonAnywhere HTTPS включает тумблер "Force HTTPS", а до приложения
+    # запрос доходит по HTTP. Если прокси не присылает X-Forwarded-Proto,
+    # редирект в Django даёт бесконечный цикл, поэтому его можно отключить:
+    # DJANGO_SECURE_SSL_REDIRECT=0.
+    SECURE_SSL_REDIRECT = os.environ.get(
+        'DJANGO_SECURE_SSL_REDIRECT', '1'
+    ).lower() in ('1', 'true', 'yes', 'on')
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_HSTS_SECONDS = 31536000
