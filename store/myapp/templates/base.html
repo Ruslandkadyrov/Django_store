@@ -2,6 +2,7 @@
 {% load static %}
 <html lang="ru">
 <head>
+    <meta name="csrf-token" content="{{ csrf_token }}">
     {% block head %}{% endblock %}
     <link rel="stylesheet" type="text/css" href="{% static 'users/styles/header.css' %}">
 </head>

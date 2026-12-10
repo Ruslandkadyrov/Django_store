@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block head %}
+<title>{{ title|default:"Избранное — Wish" }}</title>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="description" content="Избранные товары интернет-магазина Wish">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="{% static 'users/styles/bootstrap4/bootstrap.min.css'%}">
+<link href="{% static 'users/plugins/font-awesome-4.7.0/css/font-awesome.min.css'%}" rel="stylesheet" type="text/css">
+<link rel="stylesheet" type="text/css" href="{% static 'users/styles/categories.css'%}">
+<link rel="stylesheet" type="text/css" href="{% static 'users/styles/categories_responsive.css'%}">
+<link rel="stylesheet" type="text/css" href="{% static 'users/styles/favorites.css'%}">
+{% endblock %}
+
+
+{% block home %}
+<div class="home_background parallax-window" data-parallax="scroll" data-image-src="{% static 'users/images/categories.jpg'%}" data-speed="0.8"></div>
+	<div class="container">
+		<div class="row">
+			<div class="col">
+				<div class="home_container">
+					<div class="home_content">
+						<div class="home_title">Избранное</div>
+						<div class="breadcrumbs">
+							<ul>
+								<li><a href="{% url 'myapp:index' %}">Главная</a></li>
+								<li>Избранное</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}
+
+
+{% block main %}
+<div class="products">
+	<div class="container" id="favorites-page">
+		{% if items %}
+		<div class="row">
+			<div class="col-12">
+				<div class="current_page">Избранное — {{ items|length }} шт.</div>
+			</div>
+		</div>
+
+		<div class="row products_container">
+			<div class="col">
+				<div class="favorites_grid">
+					{% for item in items %}
+					<div class="product favorite-card" data-product-id="{{ item.id }}">
+						{% include 'myapp/includes/product_info.html' %}
+					</div>
+					{% endfor %}
+				</div>
+			</div>
+		</div>
+		{% else %}
+		<div class="row">
+			<div class="col">
+				<div class="favorites_empty">
+					<div class="favorites_empty_icon"><i class="fa fa-star-o" aria-hidden="true"></i></div>
+					<div class="favorites_empty_title">Пока пусто</div>
+					<div class="favorites_empty_text">
+						В избранном пока ничего нет.<br>
+						Нажмите «+» на карточке товара, чтобы сохранить его.
+					</div>
+					<a href="{% url 'myapp:index' %}" class="favorites_empty_button">Перейти в каталог</a>
+				</div>
+			</div>
+		</div>
+		{% endif %}
+	</div>
+</div>
+{% endblock %}

@@ -44,12 +44,12 @@
                 </div>
             </a>
             <!-- Star -->
-            <a href="#">
+            <a href="{% url 'users:favorites' %}" title="Избранное">
                 <div class="star">
-                    <img src="{% static 'users/images/star.svg'%}" alt="">
+                    <img src="{% static 'users/images/star.svg'%}" alt="Избранное">
                     <div class="star_num_container">
                         <div class="star_num_inner">
-                            <div class="star_num">0</div>
+                            <div class="star_num" id="favorites-count">{{ favorites_count|default:0 }}</div>
                         </div>
                     </div>
                 </div>

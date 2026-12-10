@@ -991,6 +991,7 @@ section
 }
 .product_buy
 {
+	position: relative;
 	display: inline-block;
 	background: #937c6f;
 	vertical-align: middle;

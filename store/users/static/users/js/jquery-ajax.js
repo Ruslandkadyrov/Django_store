@@ -3,6 +3,10 @@ $(document).ready(function () {
     // берем в переменную элемент разметки с id jq-notification для оповещений от ajax
     var successMessage = $("#jq-notification");
 
+    // CSRF-токен из мета-тега (нужен для страниц без форм)
+    var csrfToken = $('meta[name="csrf-token"]').attr("content")
+        || $("[name=csrfmiddlewaretoken]").first().val();
+
     // Действия по нажатию на кнопку "Продолжить покупки"
     $(document).on("click", ".button_update.cart_button_2", function (e) {
         // Перенаправление на указанный URL
@@ -66,6 +70,61 @@ $(document).ready(function () {
 
 
 
+
+    // Добавление / удаление товара из избранного
+    $(document).on("click", ".favorite-toggle", function (e) {
+        e.preventDefault();
+
+        var $button = $(this);
+        var productId = $button.data("product-id");
+        var url = $button.data("url");
+
+        $.ajax({
+            type: "POST",
+            url: url,
+            data: {
+                product_id: productId,
+                csrfmiddlewaretoken: csrfToken,
+            },
+            success: function (data) {
+                var isAdded = data.status === "added";
+
+                $button.toggleClass("active", isAdded);
+                $button.text(isAdded ? "✓" : "+");
+                $button.attr(
+                    "title",
+                    isAdded ? "Убрать из избранного" : "Добавить в избранное"
+                );
+                $("#favorites-count").text(data.favorites_count);
+
+                successMessage.html(data.message);
+                successMessage.fadeIn(400);
+                setTimeout(function () {
+                    successMessage.fadeOut(400);
+                }, 2000);
+
+                // На странице избранного убираем карточку товара
+                if (data.status === "removed" && $("#favorites-page").length) {
+                    var $card = $(
+                        '.favorite-card[data-product-id="' + data.product_id + '"]'
+                    );
+                    $card.fadeOut(250, function () {
+                        $(this).remove();
+                        if ($(".favorite-card").length === 0) {
+                            window.location.reload();
+                        }
+                    });
+                }
+            },
+            error: function (xhr) {
+                var message = "Не удалось обновить избранное";
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    message = xhr.responseJSON.message;
+                }
+                alert(message);
+            },
+        });
+    });
 
     // Ловим собыитие клика по кнопке удалить товар из корзины
     $(document).on("click", ".cart_product_remove", function (e) {

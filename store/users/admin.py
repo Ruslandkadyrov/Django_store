@@ -4,7 +4,7 @@ from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.contrib.auth.forms import ReadOnlyPasswordHashField
 from django.core.exceptions import ValidationError
 
-from .models import CustomUser
+from .models import CustomUser, Favorite
 
 
 class CustomUserChangeForm(forms.ModelForm):
@@ -107,3 +107,23 @@ class CustomUserAdmin(BaseUserAdmin):
     )
 
     filter_horizontal = ('groups', 'user_permissions')
+
+
+@admin.register(Favorite)
+class FavoriteAdmin(admin.ModelAdmin):
+    list_display = (
+        'id',
+        'product',
+        'user',
+        'session_key',
+        'created_timestamp',
+    )
+    list_filter = ('created_timestamp',)
+    search_fields = (
+        'product__name',
+        'user__contact_number',
+        'user__first_name',
+        'user__last_name',
+    )
+    readonly_fields = ('created_timestamp',)
+    list_per_page = 50
